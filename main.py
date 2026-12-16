@@ -1,7 +1,28 @@
+from collections import defaultdict
+
 def most_varied(recipes):
   # Write your solution here!
-  pass
+  # create a dictionary where the key is the chef and value is a set of ingredients the chef use
+  chef_ingredients = defaultdict(set)
 
+  for _, chef, ingredients in recipes:
+    for ingredient in ingredients:
+      chef_ingredients[chef].add(ingredient)
+
+#   print(chef_ingredients)
+
+  # sort the chef_ingredients on the length of the ingredients set in descending order
+  sorted_chef_ingredientss = sorted(chef_ingredients.items(), key=lambda item: len(item[1]), reverse=True)
+#   print(sorted_chef_ingredientss)
+
+  # retrive the top two chef with ingredients
+  top_two = []
+  top_two.append((sorted_chef_ingredientss[0][0], list(sorted(sorted_chef_ingredientss[0][1]))))
+  top_two.append((sorted_chef_ingredientss[1][0], list(sorted(sorted_chef_ingredientss[1][1]))))
+
+#   print(top_two)
+
+  return top_two
 
 recipes_1 = [
     ("Burrito", "Sam", ("Beef", "Cheese", "Tortilla")),
